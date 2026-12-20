@@ -23,6 +23,10 @@ app.get("/jokebook/joke/:category", (req, res) => {
   res.json(jokes[random]);
 });
 
+app.get("/jokebook/all", (req, res) => {
+  res.json({ funnyJoke, lameJoke });
+});
+
 app.use((req, res) => {
   res.status(404).json({
     error: "Endpoint not found",
